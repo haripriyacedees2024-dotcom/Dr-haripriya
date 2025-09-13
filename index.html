@@ -1,0 +1,100 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.7">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!doctype html&gt;</p>
+<p class="p1">&lt;html lang="en"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta charset="utf-8" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;title&gt;DrBarea Web AR — Tool Familiarizer&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- A-Frame &amp; AR.js (marker-based) --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;script src="https://aframe.io/releases/1.4.0/aframe.min.js"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;script src="https://cdn.jsdelivr.net/gh/AR-js-org/AR.js@3.3.2/aframe/build/aframe-ar-nft.min.js"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;link rel="stylesheet" href="styles.css"&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- Pre-test modal (CFSS-DS) --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div id="preTest" class="modal"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="modal-content"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;h2&gt;Pre-test: How do you feel about the dentist?&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;form id="preForm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;label&gt;Child name: &lt;input name="childName" required&gt;&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;label&gt;Age: &lt;input name="age" type="number" min="4" max="15" required&gt;&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p&gt;CFSS-DS (short).&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="cfssQuestions"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button type="submit"&gt;Start AR Experience&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/form&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- AR Scene --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;a-scene embedded arjs='sourceType: webcam; debugUIEnabled: false;' vr-mode-ui="enabled: false"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- camera --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;a-entity camera&gt;&lt;/a-entity&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Example marker (use preset hiro for testing) --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- For custom markers you will replace preset with type="pattern" url="pattern-marker.patt" --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;a-marker preset="hiro" id="marker-mirror"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;!-- 3D model placeholder (scale/position to fit your model) --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;a-entity id="model-mirror" gltf-model="models/mirror.glb"</p>
+<p class="p1"><span class="Apple-converted-space">                </span>scale="0.12 0.12 0.12" rotation="0 180 0" visible="false"&gt;&lt;/a-entity&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/a-marker&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- You can add more markers for other tools --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- &lt;a-marker preset="kanji" id="marker-probe"&gt; ... &lt;/a-marker&gt; --&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/a-scene&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- Info panel shown when marker detected --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div id="infoPanel" class="panel hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;button id="closeInfo" class="closeBtn"&gt;✕&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;h3 id="toolTitle"&gt;Tool name&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;p id="toolDesc"&gt;Full description...&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="controls"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button id="playAnim"&gt;Play animation&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button id="playAudio"&gt;Hear explanation&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button id="quizBtn"&gt;Quiz&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- Quiz modal --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div id="quizModal" class="modal hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="modal-content"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;h3 id="quizTitle"&gt;Quiz&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;form id="quizForm"&gt;&lt;/form&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button id="submitQuiz"&gt;Submit&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- Post-test modal --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div id="postTest" class="modal hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="modal-content"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;h2&gt;Post-test (after AR)&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;form id="postForm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="postCfssQuestions"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button type="submit"&gt;Finish &amp; Save Data&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/form&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- Download data --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="footer"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;button id="downloadCsv" title="Download stored submissions as CSV"&gt;Download CSV&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;script src="script.js"&gt;&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
